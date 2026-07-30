@@ -1,0 +1,121 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --text-primary: #ffffff;
+    --text-secondary: #a3a3a3;
+    --text-tertiary: #737373;
+    --bg-primary: #000000;
+    --bg-secondary: #0a0a0a;
+    --bg-tertiary: #111111;
+    --border-primary: rgba(255, 255, 255, 0.1);
+    --border-secondary: rgba(255, 255, 255, 0.05);
+    --accent: #00d4ff;
+    --accent-hover: #0099cc;
+    --chrome: #c0c0c0;
+  }
+
+  * {
+    @apply antialiased;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+  }
+
+  body {
+    @apply bg-[#000000] text-white font-sans;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+
+  ::selection {
+    background: rgba(0, 212, 255, 0.3);
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0a0a0a;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(0, 212, 255, 0.3);
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 212, 255, 0.5);
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/5 backdrop-blur-md border border-white/10;
+  }
+
+  .glass-strong {
+    @apply bg-white/10 backdrop-blur-xl border border-white/20;
+  }
+
+  .carbon-fibre {
+    background: #0a0a0a;
+    background-image: 
+      linear-gradient(45deg, 
+        rgba(255, 255, 255, 0.03) 25%, 
+        rgba(255, 255, 255, 0.01) 25%, 
+        rgba(255, 255, 255, 0.01) 50%, 
+        rgba(255, 255, 255, 0.03) 50%, 
+        rgba(255, 255, 255, 0.03) 75%, 
+        rgba(255, 255, 255, 0.01) 75%);
+    background-size: 20px 20px;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, #00d4ff 0%, #ffffff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .gradient-text-electric {
+    background: linear-gradient(135deg, #00d4ff 0%, #0099cc 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .magnetic-button {
+    @apply relative inline-flex items-center justify-center;
+    @apply px-8 py-3 rounded-full;
+    @apply bg-gradient-to-r from-[#00d4ff] to-[#0066cc];
+    @apply text-black font-bold;
+    @apply transition-all duration-300 ease-out;
+    @apply hover:scale-105 hover:shadow-[0_0_30px_rgba(0,212,255,0.5)];
+    @apply active:scale-95;
+  }
+
+  .chrome-button {
+    @apply relative inline-flex items-center justify-center;
+    @apply px-8 py-3 rounded-full;
+    @apply bg-gradient-to-b from-[#c0c0c0] to-[#8a8a8a];
+    @apply text-black font-bold;
+    @apply transition-all duration-300 ease-out;
+    @apply hover:brightness-110 hover:scale-105;
+    @apply active:scale-95;
+    @apply shadow-[inset_0_1px_0_rgba(255,255,255,0.3),_0_4px_15px_rgba(0,0,0,0.3)];
+  }
+}
