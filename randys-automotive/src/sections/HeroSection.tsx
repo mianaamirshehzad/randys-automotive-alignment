@@ -1,41 +1,56 @@
-import { Suspense, useEffect, useState } from 'react'
+import { Suspense, useEffect, useState, useRef } from 'react'
 import { Canvas } from '@react-three/fiber'
-import { motion } from 'framer-motion'
+import { motion, useMotionValue } from 'framer-motion'
 import { FiArrowDown, FiPhone, FiMapPin } from 'react-icons/fi'
 import { CarModel, GarageEnvironment } from '@/3d/CarModel'
-import { LoadingScreen } from '@/components/ui/LoadingScreen'
 import { ScrollProgress } from '@/components/ui/ScrollProgress'
 import { Navigation } from '@/components/layout/Navigation'
 import { CONTACT_INFO } from '@/utils/data'
+import gsap from 'gsap'
 
 export function HeroSection() {
   const [showContent, setShowContent] = useState(false)
-  const [isLoading, setIsLoading] = useState(true)
+  const heroRef = useRef<HTMLElement>(null)
+  const mouseX = useMotionValue(0)
+  const mouseY = useMotionValue(0)
 
   useEffect(() => {
     const timer = setTimeout(() => {
-      setIsLoading(false)
-      setTimeout(() => setShowContent(true), 800)
-    }, 2500)
+      setShowContent(true)
+    }, 1000)
     return () => clearTimeout(timer)
   }, [])
 
+  useEffect(() => {
+    if (!heroRef.current) return
+
+    const handleMouseMove = (e: MouseEvent) => {
+      const rect = heroRef.current!.getBoundingClientRect()
+      const x = ((e.clientX - rect.left) / rect.width - 0.5) * 2
+      const y = ((e.clientY - rect.top) / rect.height - 0.5) * 2
+      mouseX.set(x * 10)
+      mouseY.set(y * 10)
+    }
+
+    heroRef.current.addEventListener('mousemove', handleMouseMove)
+    return () => heroRef.current?.removeEventListener('mousemove', handleMouseMove)
+  }, [mouseX, mouseY])
+
   return (
     <>
-      <LoadingScreen onComplete={() => {}} />
       <ScrollProgress />
       <Navigation />
 
-      <section id="hero" className="relative h-screen w-full overflow-hidden">
+      <section ref={heroRef} id="hero" className="relative h-screen w-full overflow-hidden">
         <Canvas
           camera={{ position: [0, 1.5, 6], fov: 50 }}
-          gl={{ antialias: true, alpha: true, shadowMap: { type: 'PCFSiltering' } }}
+          gl={{ antialias: true, alpha: true, shadowMap: true }}
         >
           <color attach="background" args={['#000000']} />
           <fog attach="fog" args={['#000000', 5, 30]} />
           <Suspense fallback={null}>
             <GarageEnvironment />
-            <CarModel />
+            <CarModel mouseX={mouseX} mouseY={mouseY} />
           </Suspense>
         </Canvas>
 

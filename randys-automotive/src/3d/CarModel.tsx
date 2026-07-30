@@ -1,9 +1,9 @@
-import { useRef, useMemo, useState } from 'react'
+import { useRef, useMemo, useState, useEffect } from 'react'
 import { useFrame } from '@react-three/fiber'
-import { Environment, useTexture } from '@react-three/drei'
+import { Environment } from '@react-three/drei'
 import * as THREE from 'three'
 
-export function CarModel() {
+export function CarModel({ mouseX, mouseY }: { mouseX?: any; mouseY?: any }) {
   const carRef = useRef<THREE.Group>(null!)
   const [headlightIntensity, setHeadlightIntensity] = useState(0)
   const [taillightIntensity, setTaillightIntensity] = useState(0)
@@ -12,6 +12,12 @@ export function CarModel() {
   useFrame((state) => {
     if (carRef.current) {
       carRef.current.rotation.y = state.clock.elapsedTime * 0.05
+      if (mouseX && mouseY) {
+        const mx = (mouseX.get() || 0) * 0.01
+        const my = (mouseY.get() || 0) * 0.01
+        carRef.current.rotation.y += mx * 0.05
+        carRef.current.rotation.x = my * 0.02
+      }
     }
   })
 

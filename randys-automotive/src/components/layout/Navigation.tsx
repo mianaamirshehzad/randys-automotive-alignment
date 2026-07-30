@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react'
 import { motion, useMotionValue, useSpring, AnimatePresence } from 'framer-motion'
-import { FiMenu, FiX } from 'react-icons/fi'
+import { FiMenu, FiX, FiPhone } from 'react-icons/fi'
 import { cn } from '@/utils/cn'
+import { CONTACT_INFO } from '@/utils/data'
 
 interface NavigationProps {
   onNavigate?: (section: string) => void
@@ -136,13 +137,29 @@ export function Navigation({ onNavigate }: NavigationProps) {
           ))}
         </div>
 
-        <motion.button
-          className="md:hidden p-2 text-white"
-          onClick={() => setIsOpen(!isOpen)}
-          whileTap={{ scale: 0.9 }}
-        >
-          {isOpen ? <FiX size={24} /> : <FiMenu size={24} />}
-        </motion.button>
+        <div className="flex items-center gap-2">
+          <motion.a
+            href={`tel:${CONTACT_INFO.phone.replace(/\D/g, '')}`}
+            className="relative flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-[#00d4ff] to-[#0066cc] text-black font-bold text-sm transition-all"
+            whileHover={{ scale: 1.05, boxShadow: '0 0 20px rgba(0,212,255,0.4)' }}
+            whileTap={{ scale: 0.95 }}
+          >
+            <motion.div
+              className="absolute inset-0 rounded-full bg-gradient-to-r from-[#00d4ff] to-[#0066cc] blur-md"
+              animate={{ opacity: [0.3, 0.6, 0.3] }}
+              transition={{ duration: 2, repeat: Infinity }}
+            />
+            <FiPhone className="relative h-4 w-4" />
+            <span className="relative hidden sm:inline">{CONTACT_INFO.phone}</span>
+          </motion.a>
+          <motion.button
+            className="md:hidden p-2 text-white"
+            onClick={() => setIsOpen(!isOpen)}
+            whileTap={{ scale: 0.9 }}
+          >
+            {isOpen ? <FiX size={24} /> : <FiMenu size={24} />}
+          </motion.button>
+        </div>
       </motion.nav>
 
       <AnimatePresence>
