@@ -80,7 +80,7 @@ export function HeroSection() {
               animate={showContent ? { opacity: 1 } : {}}
               transition={{ duration: 0.8, delay: 0.9 }}
             >
-              Randy's Automotive & Alignment delivers precision engineering and
+              Randys Automotive & Alignment delivers precision engineering and
               luxury automotive service in Tulsa, Oklahoma. Trust our certified
               mechanics for honest, reliable, and fast repairs.
             </motion.p>

@@ -15,12 +15,12 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
         if (prev >= 100) {
           clearInterval(timer)
           setIsVisible(false)
-          setTimeout(onComplete, 800)
+          setTimeout(onComplete, 300)
           return 100
         }
-        return prev + Math.random() * 15
+        return prev + Math.random() * 35 + 10
       })
-    }, 200)
+    }, 100)
 
     return () => clearInterval(timer)
   }, [onComplete])
@@ -81,7 +81,7 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
                 </motion.div>
               </div>
               <span className="font-display text-3xl font-bold text-white">
-                RANDY'S
+                RANDYS
               </span>
             </motion.div>
 

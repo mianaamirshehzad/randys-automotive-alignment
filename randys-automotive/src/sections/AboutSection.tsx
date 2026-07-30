@@ -81,7 +81,7 @@ export function AboutSection() {
               </motion.h2>
 
               <motion.p className="text-lg text-gray-300 leading-relaxed" variants={fadeInUp}>
-                At Randy's Automotive & Alignment, we don't just repair cars —
+                At Randys Automotive Alignment, we don't just repair cars —
                 we engineer perfection. Our certified technicians combine
                 cutting-edge diagnostic technology with old-fashioned craftsmanship
                 to deliver automotive service that exceeds expectations.

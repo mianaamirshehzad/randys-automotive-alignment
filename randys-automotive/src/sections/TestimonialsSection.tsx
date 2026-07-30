@@ -55,7 +55,7 @@ export function TestimonialsSection() {
               What Our <span className="gradient-text">Customers</span> Say
             </h2>
             <p className="text-lg text-gray-400 max-w-2xl mx-auto">
-              Real stories from real customers who trust Randy's Automotive.
+              Real stories from real customers who trust Randys Automotive Alignment.
             </p>
           </motion.div>
 

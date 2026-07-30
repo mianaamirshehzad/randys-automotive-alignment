@@ -54,8 +54,8 @@ export function Footer() {
                 </div>
               </div>
               <div>
-                <span className="font-display text-xl font-bold text-white">RANDY'S</span>
-                <span className="block text-sm text-gray-500">Automotive</span>
+                <span className="font-display text-xl font-bold text-white">RANDYS</span>
+                <span className="block text-sm text-gray-500">Automotive Alignment</span>
               </div>
             </div>
             <p className="text-gray-400 text-sm leading-relaxed">
@@ -126,7 +126,7 @@ export function Footer() {
               </div>
             </div>
             <div className="text-center text-sm text-gray-500">
-              <p>&copy; {new Date().getFullYear()} Randy's Automotive & Alignment. All rights reserved.</p>
+              <p>&copy; {new Date().getFullYear()} Randys Automotive Alignment. All rights reserved.</p>
               <p className="mt-1">Licensed & Insured | ASE Certified Technicians</p>
             </div>
           </div>

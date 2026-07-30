@@ -104,9 +104,9 @@ export function Navigation({ onNavigate }: NavigationProps) {
             </div>
           </div>
           <span className="font-display text-xl font-bold text-white">
-            RANDY'S
+            RANDYS
           </span>
-          <span className="text-sm text-gray-500">Automotive</span>
+          <span className="text-sm text-gray-500">Automotive Alignment</span>
         </motion.div>
 
         <div className="hidden items-center gap-2 md:flex">
