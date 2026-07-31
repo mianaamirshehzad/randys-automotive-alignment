@@ -1,6 +1,7 @@
 import { useMemo, useRef, Suspense } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { useGLTF } from '@react-three/drei'
+import type { MotionValue } from 'framer-motion'
 import * as THREE from 'three'
 
 const MODELS = [
@@ -25,9 +26,10 @@ function prepareCar(scene: THREE.Group) {
       ? child.material
       : [child.material]
     for (const mat of materials) {
-      const m = mat as THREE.MeshPhysicalMaterial
-      if (typeof m.envMapIntensity === 'number') m.envMapIntensity = 2.2
-      m.needsUpdate = true
+      mat.needsUpdate = true
+      if (mat instanceof THREE.MeshStandardMaterial) {
+        mat.envMapIntensity = 2.2
+      }
     }
   })
 
@@ -49,9 +51,9 @@ function prepareCar(scene: THREE.Group) {
       ? child.material
       : [child.material]
     const matNames = materials.map((m) => (m?.name ?? '').toLowerCase())
-    const mat = child.material as THREE.MeshStandardMaterial
     const isEmissive =
-      mat?.emissive && mat.emissive.r + mat.emissive.g + mat.emissive.b > 0.05
+      child.material instanceof THREE.MeshStandardMaterial &&
+      child.material.emissive.r + child.material.emissive.g + child.material.emissive.b > 0.05
     const name = child.name.toLowerCase()
     if (
       isEmissive ||
@@ -103,8 +105,8 @@ function CarGLB({
   mouseY,
 }: {
   modelUrl: string
-  mouseX?: any
-  mouseY?: any
+  mouseX?: MotionValue<number>
+  mouseY?: MotionValue<number>
 }) {
   const carRef = useRef<THREE.Group>(null!)
   const { scene } = useGLTF(modelUrl)
@@ -161,8 +163,8 @@ export function RealCarModel({
   mouseY,
   modelIndex = 0,
 }: {
-  mouseX?: any
-  mouseY?: any
+  mouseX?: MotionValue<number>
+  mouseY?: MotionValue<number>
   modelIndex?: number
 }) {
   const url = MODELS[modelIndex % MODELS.length]

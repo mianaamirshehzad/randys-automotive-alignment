@@ -1,5 +1,6 @@
 import { useEffect, useState, useLayoutEffect } from 'react'
 import { useMotionValue } from 'framer-motion'
+import type Lenis from 'lenis'
 
 export function useIsomorphicLayoutEffect() {
   return typeof window !== 'undefined' ? useLayoutEffect : useEffect
@@ -54,32 +55,34 @@ export function useInViewport(ref: React.RefObject<Element>, threshold = 0.1) {
 }
 
 export function useLenis() {
-  const [lenis, setLenis] = useState<any>(null)
+  const [lenis, setLenis] = useState<Lenis | null>(null)
 
   useEffect(() => {
+    let rafId = 0
+    let instance: Lenis | null = null
+
     const initLenis = async () => {
-      const LenisModule: any = await import('lenis')
-      const LenisClass = LenisModule.default || LenisModule.Lenis
-      if (!LenisClass) return
-      const instance = new LenisClass({
+      const { default: LenisClass } = await import('lenis')
+      instance = new LenisClass({
         duration: 1.2,
         easing: (t: number) => Math.min(1, 1.001 * (t -= 1) * Math.sqrt(50 * (1 - t * t) + 1) + 0.5),
         wheelMultiplier: 1,
         touchMultiplier: 2,
         infinite: false,
       })
-      
+
       const raf = (time: number) => {
-        instance.raf(time)
-        requestAnimationFrame(raf)
+        instance?.raf(time)
+        rafId = requestAnimationFrame(raf)
       }
-      requestAnimationFrame(raf)
+      rafId = requestAnimationFrame(raf)
       setLenis(instance)
     }
     initLenis()
 
     return () => {
-      lenis?.destroy?.()
+      cancelAnimationFrame(rafId)
+      instance?.destroy()
     }
   }, [])
 

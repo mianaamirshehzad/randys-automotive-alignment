@@ -282,7 +282,7 @@ function GarageScene({ isInView }: { isInView: boolean }) {
   )
 }
 
-function GarageDoor({ ref }: { ref: any }) {
+function GarageDoor({ ref }: { ref: React.Ref<THREE.Group> }) {
   return (
     <group ref={ref}>
       <mesh position={[0, 0, -3]} castShadow>

@@ -287,9 +287,9 @@ function Radiator({ position }: { position: [number, number, number] }) {
 function SparkPlug({ position }: { position: [number, number, number] }) {
   const ref = useRef<THREE.Mesh>(null!)
   useFrame((state) => {
-    if (ref.current) {
-      const material = ref.current.material as THREE.MeshStandardMaterial
-      material.emissiveIntensity = 0.5 + Math.sin(state.clock.elapsedTime * 10) * 0.3
+    if (ref.current && ref.current.material instanceof THREE.MeshStandardMaterial) {
+      ref.current.material.emissiveIntensity =
+        0.5 + Math.sin(state.clock.elapsedTime * 10) * 0.3
     }
   })
   return (
@@ -371,9 +371,9 @@ function WheelWithTire({ position }: { position: [number, number, number] }) {
 function LaserBeam({ position, color }: { position: [number, number, number]; color: string }) {
   const ref = useRef<THREE.Mesh>(null!)
   useFrame((state) => {
-    if (ref.current) {
-      const mat = ref.current.material as THREE.MeshBasicMaterial
-      mat.opacity = 0.3 + Math.sin(state.clock.elapsedTime * 5) * 0.2
+    if (ref.current && ref.current.material instanceof THREE.MeshBasicMaterial) {
+      ref.current.material.opacity =
+        0.3 + Math.sin(state.clock.elapsedTime * 5) * 0.2
     }
   })
   return (
@@ -463,9 +463,9 @@ function OilDrain({ position }: { position: [number, number, number] }) {
 function OilFlow({ position }: { position: [number, number, number] }) {
   const ref = useRef<THREE.Mesh>(null!)
   useFrame((state) => {
-    if (ref.current) {
-      const mat = ref.current.material as THREE.MeshBasicMaterial
-      mat.opacity = 0.4 + Math.sin(state.clock.elapsedTime * 3) * 0.3
+    if (ref.current && ref.current.material instanceof THREE.MeshBasicMaterial) {
+      ref.current.material.opacity =
+        0.4 + Math.sin(state.clock.elapsedTime * 3) * 0.3
     }
   })
   return (
