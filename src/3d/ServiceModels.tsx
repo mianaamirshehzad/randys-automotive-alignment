@@ -288,7 +288,8 @@ function SparkPlug({ position }: { position: [number, number, number] }) {
   const ref = useRef<THREE.Mesh>(null!)
   useFrame((state) => {
     if (ref.current) {
-      ref.current.material.emissiveIntensity = 0.5 + Math.sin(state.clock.elapsedTime * 10) * 0.3
+      const material = ref.current.material as THREE.MeshStandardMaterial
+      material.emissiveIntensity = 0.5 + Math.sin(state.clock.elapsedTime * 10) * 0.3
     }
   })
   return (
@@ -653,7 +654,7 @@ function CurrentFlow({ position, target }: { position: [number, number, number];
   const length = Math.sqrt(
     direction[0] ** 2 + direction[1] ** 2 + direction[2] ** 2
   )
-  const midpoint = [
+  const midpoint: [number, number, number] = [
     (position[0] + target[0]) / 2,
     (position[1] + target[1]) / 2,
     (position[2] + target[2]) / 2,

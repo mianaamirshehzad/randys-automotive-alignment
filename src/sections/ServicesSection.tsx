@@ -1,11 +1,11 @@
 import { useState, useRef } from 'react'
-import { motion, useInView, AnimatePresence } from 'framer-motion'
+import { motion, useInView, AnimatePresence, type Variants } from 'framer-motion'
 import { Canvas } from '@react-three/fiber'
 import { FiTool, FiSettings, FiActivity, FiDroplet, FiRotateCw, FiZap, FiShield, FiCheckCircle } from 'react-icons/fi'
 import { SERVICES } from '@/utils/data'
 import { Service3DModel } from '@/3d/ServiceModels'
 
-const staggerContainer = {
+const staggerContainer: Variants = {
   hidden: { opacity: 0 },
   show: {
     opacity: 1,
@@ -13,12 +13,12 @@ const staggerContainer = {
   },
 }
 
-const fadeInUp = {
+const fadeInUp: Variants = {
   hidden: { opacity: 0, y: 30 },
   show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: 'easeOut' } },
 }
 
-const serviceIcons: Record<string, JSX.Element> = {
+const serviceIcons: Record<string, React.ReactNode> = {
   'engine-diagnostics': <FiTool className="h-6 w-6" />,
   'wheel-alignment': <FiSettings className="h-6 w-6" />,
   'brake-repair': <FiActivity className="h-6 w-6" />,

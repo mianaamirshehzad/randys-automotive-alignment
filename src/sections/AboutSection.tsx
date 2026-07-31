@@ -1,8 +1,8 @@
 import { useRef } from 'react'
-import { motion, useInView } from 'framer-motion'
+import { motion, useInView, type Variants } from 'framer-motion'
 import { FiAward, FiUsers, FiClock } from 'react-icons/fi'
 
-const staggerContainer = {
+const staggerContainer: Variants = {
   hidden: { opacity: 0 },
   show: {
     opacity: 1,
@@ -13,7 +13,7 @@ const staggerContainer = {
   },
 }
 
-const fadeInUp = {
+const fadeInUp: Variants = {
   hidden: { opacity: 0, y: 30 },
   show: {
     opacity: 1,
@@ -22,7 +22,7 @@ const fadeInUp = {
   },
 }
 
-const fadeInLeft = {
+const fadeInLeft: Variants = {
   hidden: { opacity: 0, x: -50 },
   show: {
     opacity: 1,
@@ -31,7 +31,7 @@ const fadeInLeft = {
   },
 }
 
-const fadeInRight = {
+const fadeInRight: Variants = {
   hidden: { opacity: 0, x: 50 },
   show: {
     opacity: 1,

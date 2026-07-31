@@ -121,7 +121,7 @@ export function TrustBadge({
   text, 
   subtext 
 }: { 
-  icon: JSX.Element
+  icon: React.ReactNode
   text: string
   subtext: string
 }) {

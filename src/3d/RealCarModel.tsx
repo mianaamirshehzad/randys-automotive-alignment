@@ -11,9 +11,10 @@ const MODELS = [
   '/models/free_concept_car_037_cc0.glb',
 ]
 
-const FRONT_NAME = /grill|grille|headlight|head_|lightemissive|(^|[._-])ft([._-]|$)/i
+const FRONT_NAME = /grill|headlight|lightemissive|badge|hood|(^|[._-])ft([._-]|$)/i
+const REAR_NAME = /rear|taillight|trunk|(^|[._-])rr([._-]|$)/i
 
-function prepareCar(scene: THREE.Scene) {
+function prepareCar(scene: THREE.Group) {
   const object = scene.clone(true)
 
   object.traverse((child) => {
@@ -36,28 +37,52 @@ function prepareCar(scene: THREE.Scene) {
   const maxDim = Math.max(size.x, size.y, size.z)
   const scale = 3.5 / maxDim
 
-  const front = new THREE.Vector3()
+  const frontPos = new THREE.Vector3()
+  const rearPos = new THREE.Vector3()
   let frontCount = 0
+  let rearCount = 0
+  const tmpBox = new THREE.Box3()
+
   object.traverse((child) => {
     if (!(child instanceof THREE.Mesh)) return
+    const materials = Array.isArray(child.material)
+      ? child.material
+      : [child.material]
+    const matNames = materials.map((m) => (m?.name ?? '').toLowerCase())
     const mat = child.material as THREE.MeshStandardMaterial
     const isEmissive =
-      mat?.emissive &&
-      mat.emissive.r + mat.emissive.g + mat.emissive.b > 0.05
-    if (FRONT_NAME.test(child.name) || isEmissive) {
-      front.add(child.getWorldPosition(new THREE.Vector3()))
+      mat?.emissive && mat.emissive.r + mat.emissive.g + mat.emissive.b > 0.05
+    const name = child.name.toLowerCase()
+    if (
+      isEmissive ||
+      FRONT_NAME.test(name) ||
+      matNames.some((n) => FRONT_NAME.test(n))
+    ) {
+      tmpBox.setFromObject(child)
+      frontPos.add(tmpBox.getCenter(new THREE.Vector3()))
       frontCount++
+    } else if (REAR_NAME.test(name) || matNames.some((n) => REAR_NAME.test(n))) {
+      tmpBox.setFromObject(child)
+      rearPos.add(tmpBox.getCenter(new THREE.Vector3()))
+      rearCount++
     }
   })
 
+  const center = box.getCenter(new THREE.Vector3())
+  let front: THREE.Vector3
   if (frontCount) {
-    front.sub(box.getCenter(new THREE.Vector3()))
-    front.y = 0
-    if (front.lengthSq() < 0.001) front.set(1, 0, 0)
-    front.normalize()
+    front = frontPos.divideScalar(frontCount)
+  } else if (rearCount) {
+    front = rearPos.divideScalar(rearCount).negate()
   } else {
-    front.set(size.x >= size.z ? 1 : 0, 0, size.x >= size.z ? 0 : 1)
+    front = size.x >= size.z
+      ? new THREE.Vector3(1, 0, 0)
+      : new THREE.Vector3(0, 0, 1)
   }
+  front.sub(center)
+  front.y = 0
+  if (front.lengthSq() < 0.001) front.set(1, 0, 0)
+  front.normalize()
 
   const targetAngle = 0.5
   const frontAngle = Math.atan2(front.x, front.z)
@@ -66,7 +91,7 @@ function prepareCar(scene: THREE.Scene) {
   return {
     object,
     scale,
-    center: box.getCenter(new THREE.Vector3()),
+    center,
     bottomY: box.min.y,
     baseRotation,
   }

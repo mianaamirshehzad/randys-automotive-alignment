@@ -58,7 +58,7 @@ export function useLenis() {
 
   useEffect(() => {
     const initLenis = async () => {
-      const LenisModule = await import('lenis')
+      const LenisModule: any = await import('lenis')
       const LenisClass = LenisModule.default || LenisModule.Lenis
       if (!LenisClass) return
       const instance = new LenisClass({
@@ -70,7 +70,7 @@ export function useLenis() {
       })
       
       const raf = (time: number) => {
-        instance.tick(time)
+        instance.raf(time)
         requestAnimationFrame(raf)
       }
       requestAnimationFrame(raf)

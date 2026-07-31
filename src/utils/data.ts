@@ -1,5 +1,12 @@
 import { type ClassValue, clsx } from 'clsx'
 import { twMerge } from 'tailwind-merge'
+import type {
+  ContactInfo,
+  FAQItem,
+  Service,
+  Statistic,
+  Testimonial,
+} from '@/types'
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))

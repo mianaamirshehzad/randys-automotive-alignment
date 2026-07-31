@@ -22,7 +22,9 @@ export function useGSAPParallax(ref: React.RefObject<Element>, speed: number = 0
       },
     })
 
-    return () => tween.kill()
+    return () => {
+      tween.kill()
+    }
   }, [ref, speed])
 }
 
@@ -46,7 +48,9 @@ export function useGSAPReveal(ref: React.RefObject<Element>, options?: { y?: num
       },
     })
 
-    return () => tween.kill()
+    return () => {
+      tween.kill()
+    }
   }, [ref, y, x, scale])
 }
 
@@ -130,7 +134,9 @@ export function useGSAPNumberAnimate(ref: React.RefObject<HTMLElement>, target: 
       },
     })
 
-    return () => tween.kill()
+    return () => {
+      tween.kill()
+    }
   }, [ref, target, duration, prefix, suffix])
 }
 
