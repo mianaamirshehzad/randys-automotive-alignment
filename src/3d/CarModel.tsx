@@ -1,4 +1,4 @@
-import { useRef, useMemo, useState } from 'react'
+import { useRef, useMemo } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { Environment } from '@react-three/drei'
 import * as THREE from 'three'
@@ -12,10 +12,10 @@ export function GarageEnvironment() {
   return (
     <>
       <Environment preset="warehouse" />
-      <ambientLight intensity={0.3} color="#00d4ff" />
+      <ambientLight intensity={0.25} color="#0a1520" />
       <directionalLight
-        position={[5, 10, 5]}
-        intensity={2}
+        position={[4, 7, 4]}
+        intensity={2.2}
         color="#ffffff"
         castShadow
         shadow-mapSize-width={2048}
@@ -28,14 +28,47 @@ export function GarageEnvironment() {
       />
       <spotLight
         position={[0, 10, 0]}
-        intensity={1.5}
+        intensity={1.4}
         color="#00d4ff"
-        angle={0.4}
-        penumbra={0.5}
+        angle={0.45}
+        penumbra={0.6}
         castShadow
       />
-      <pointLight position={[-4, 6, -6]} intensity={0.8} color="#00d4ff" decay={2} distance={20} />
-      <pointLight position={[4, 6, -6]} intensity={0.8} color="#00d4ff" decay={2} distance={20} />
+      <spotLight
+        position={[-6, 3, -4]}
+        intensity={2.8}
+        color="#00d4ff"
+        angle={0.55}
+        penumbra={0.9}
+      />
+      <spotLight
+        position={[6, 3, -4]}
+        intensity={2.8}
+        color="#00d4ff"
+        angle={0.55}
+        penumbra={0.9}
+      />
+      <pointLight
+        position={[0, 0.6, 0]}
+        intensity={1.2}
+        color="#00d4ff"
+        decay={2}
+        distance={5}
+      />
+      <pointLight
+        position={[-4, 6, -6]}
+        intensity={0.8}
+        color="#00d4ff"
+        decay={2}
+        distance={20}
+      />
+      <pointLight
+        position={[4, 6, -6]}
+        intensity={0.8}
+        color="#00d4ff"
+        decay={2}
+        distance={20}
+      />
       <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
         <planeGeometry args={[50, 50]} />
         <shadowMaterial opacity={0.4} />
@@ -43,6 +76,7 @@ export function GarageEnvironment() {
       <GarageFloor />
       <GarageWalls />
       <GarageLights />
+      <ShowroomTurntable />
       <FloatingParticles />
       <SmokeParticles />
     </>
@@ -101,6 +135,58 @@ function GarageLights() {
         <meshBasicMaterial color="#ffffff" />
       </mesh>
     </>
+  )
+}
+
+function useRadialGlowTexture() {
+  return useMemo(() => {
+    const canvas = document.createElement('canvas')
+    canvas.width = 256
+    canvas.height = 256
+    const ctx = canvas.getContext('2d')!
+    const gradient = ctx.createRadialGradient(128, 128, 0, 128, 128, 128)
+    gradient.addColorStop(0, 'rgba(0, 212, 255, 0.55)')
+    gradient.addColorStop(0.4, 'rgba(0, 212, 255, 0.18)')
+    gradient.addColorStop(1, 'rgba(0, 212, 255, 0)')
+    ctx.fillStyle = gradient
+    ctx.fillRect(0, 0, 256, 256)
+    return new THREE.CanvasTexture(canvas)
+  }, [])
+}
+
+function ShowroomTurntable() {
+  const glowTexture = useRadialGlowTexture()
+
+  return (
+    <group>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.03, 0]}>
+        <planeGeometry args={[7, 7]} />
+        <meshBasicMaterial
+          map={glowTexture}
+          transparent
+          depthWrite={false}
+          blending={THREE.AdditiveBlending}
+        />
+      </mesh>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, 0]}>
+        <ringGeometry args={[1.85, 2.15, 96]} />
+        <meshBasicMaterial
+          color="#00d4ff"
+          transparent
+          opacity={0.8}
+          side={THREE.DoubleSide}
+        />
+      </mesh>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.015, 0]}>
+        <ringGeometry args={[2.15, 2.24, 96]} />
+        <meshBasicMaterial
+          color="#0099cc"
+          transparent
+          opacity={0.4}
+          side={THREE.DoubleSide}
+        />
+      </mesh>
+    </group>
   )
 }
 
